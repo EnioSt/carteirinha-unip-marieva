@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dados do Aluno - UNIP</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #ffffff;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        color: #000080;
+        padding: 20px 30px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* Área da Logo */
+      .logo-container {
+        text-align: center;
+        margin-top: 10px;
+        margin-bottom: 50px;
+      }
+
+      .logo-container img {
+        width: 100%;
+        max-width: 950px;
+        height: auto;
+      }
+
+      /* Título centralizado */
+      .titulo {
+        text-align: center;
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+
+      /* Linhas horizontais */
+      .linha {
+        border: none;
+        border-top: 1px solid #4169e1;
+        margin: 10px 0;
+      }
+
+      /* Tabela de dados do aluno */
+      .dados-tabela {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 15px;
+      }
+
+      .dados-tabela td {
+        padding: 3px 0;
+        vertical-align: top;
+      }
+
+      .dados-tabela td.label {
+        font-weight: bold;
+        width: 220px;
+      }
+
+      /* Data no rodapé */
+      .data-rodape {
+        font-size: 11px;
+        margin-top: 8px;
+      }
+
+      /* Ajuste para telas de celular (quando abrir pelo QR Code) */
+      @media (max-width: 600px) {
+        body {
+          padding: 15px;
+        }
+        .logo-container {
+          margin-bottom: 30px;
+        }
+        .dados-tabela {
+          font-size: 13px;
+        }
+        .dados-tabela td.label {
+          width: 120px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Logo enviada -->
+      <div class="logo-container">
+        <img src="logo-unip-2021.svg" alt="Logo UNIP" />
+      </div>
+
+      <div class="titulo">Dados do Aluno</div>
+
+      <hr class="linha" />
+
+      <table class="dados-tabela">
+        <tr>
+          <td class="label">Matrícula:</td>
+          <td>F30DII2</td>
+        </tr>
+        <tr>
+          <td class="label">Nome:</td>
+          <td>MARIEVA APARECIDA ALVES DA SILVA</td>
+        </tr>
+        <tr>
+          <td class="label">RG:</td>
+          <td>552409509</td>
+        </tr>
+        <tr>
+          <td class="label">Nascimento:</td>
+          <td>28/05/2001</td>
+        </tr>
+        <tr>
+          <td class="label">Curso:</td>
+          <td>15301 - ENGENHARIA CIVIL</td>
+        </tr>
+        <tr>
+          <td class="label">Unidade:</td>
+          <td>4013 - SÃO JOSÉ DO RIO PRETO - POLO PRÓPRIO</td>
+        </tr>
+        <tr>
+          <td class="label">Carteirinha:</td>
+          <td>ATIVA</td>
+        </tr>
+        <tr>
+          <td class="label">Validade:</td>
+          <td>JAN/2028</td>
+        </tr>
+      </table>
+
+      <hr class="linha" />
+
+      <div class="data-rodape" id="data-atual">Data: --/--/----</div>
+    </div>
+
+    <script>
+      // Pega a data exata do dispositivo no momento em que a página é aberta
+      function atualizarData() {
+        const hoje = new Date();
+        const dia = String(hoje.getDate()).padStart(2, "0");
+        const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+        const ano = hoje.getFullYear();
+
+        document.getElementById("data-atual").textContent =
+          `Data: ${dia}/${mes}/${ano}`;
+      }
+
+      atualizarData();
+    </script>
+  </body>
+</html>
